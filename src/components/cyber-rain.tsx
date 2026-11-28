@@ -8,6 +8,7 @@ export function CyberRain() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    (window as any).__cyberRainMounted = true;
     const canvas = canvasRef.current;
     if (!canvas) return;
 
