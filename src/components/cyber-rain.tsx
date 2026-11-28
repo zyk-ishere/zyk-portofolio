@@ -8,13 +8,10 @@ export function CyberRain() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    (window as any).__cyberRainMounted = true;
-    console.log("CyberRain effect start");
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -37,8 +34,6 @@ export function CyberRain() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       columns = Math.max(1, Math.floor(width / fontSize));
       drops = Array.from({ length: columns }, () => Math.random() * -40);
-      ctx.fillStyle = "#0a0a0a";
-      ctx.fillRect(0, 0, width, height);
     };
 
     const onMove = (e: MouseEvent) => {
@@ -52,9 +47,7 @@ export function CyberRain() {
 
     let raf = 0;
     const draw = () => {
-      console.log("CyberRain draw");
-      ctx.fillStyle = "rgba(10, 10, 10, 0.06)";
-      ctx.fillRect(0, 0, width, height);
+      ctx.clearRect(0, 0, width, height);
       ctx.font = `${fontSize}px ui-monospace, SFMono-Regular, Menlo, monospace`;
 
       for (let i = 0; i < columns; i++) {
@@ -65,8 +58,8 @@ export function CyberRain() {
         const near = dist < 130;
 
         ctx.fillStyle = near
-          ? "rgba(255, 255, 255, 0.95)"
-          : "rgba(255, 255, 255, 0.22)";
+          ? "rgba(255, 255, 255, 0.9)"
+          : "rgba(255, 255, 255, 0.2)";
         ctx.fillText(ch, x, y);
 
         if (y > height && Math.random() > 0.975) {
@@ -76,14 +69,9 @@ export function CyberRain() {
         }
       }
 
-      ctx.fillStyle = "rgba(255, 0, 0, 0.9)";
-      ctx.fillRect(width / 2 - 20, height / 2 - 20, 40, 40);
-
-      (window as any).__cyberRainFrames = ((window as any).__cyberRainFrames || 0) + 1;
       raf = requestAnimationFrame(draw);
     };
 
-    (window as any).__cyberRainFrames = 0;
     raf = requestAnimationFrame(draw);
 
     return () => {
