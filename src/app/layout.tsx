@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { CursorLetters } from "@/components/cursor-letters";
 import { CyberRain } from "@/components/cyber-rain";
+import { ParallaxScroll } from "@/components/parallax-scroll";
 import { SplashIntro } from "@/components/splash-intro";
 import "./globals.css";
 
@@ -89,6 +90,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
       <SplashIntro />
+      <ParallaxScroll />
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>

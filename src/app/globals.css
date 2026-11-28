@@ -2,6 +2,7 @@
 
 :root {
   --background: #0a0a0a;
+  --scroll-y: 0px;
   --foreground: #e5e5e5;
   --muted: #a3a3a3;
   --line: #262626;
@@ -327,6 +328,20 @@ h1, h2, h3 { letter-spacing: -0.02em; }
   inset: 0;
   z-index: -1;
   pointer-events: none;
+}
+
+/* ---------- Parallax ---------- */
+body::before {
+  transform: translateY(calc(var(--scroll-y) * 0.12));
+  will-change: transform;
+}
+.cyber-rain {
+  transform: translateY(calc(var(--scroll-y) * 0.22));
+  will-change: transform;
+}
+#home .container {
+  transform: translateY(calc(var(--scroll-y) * -0.08));
+  will-change: transform;
 }
 
 /* ---------- Accessibility ---------- */
