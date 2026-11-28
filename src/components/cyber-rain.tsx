@@ -77,9 +77,11 @@ export function CyberRain() {
       ctx.fillStyle = "rgba(255, 0, 0, 0.9)";
       ctx.fillRect(width / 2 - 20, height / 2 - 20, 40, 40);
 
+      (window as any).__cyberRainFrames = ((window as any).__cyberRainFrames || 0) + 1;
       raf = requestAnimationFrame(draw);
     };
 
+    (window as any).__cyberRainFrames = 0;
     raf = requestAnimationFrame(draw);
 
     return () => {
