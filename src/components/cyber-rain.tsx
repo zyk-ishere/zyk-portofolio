@@ -9,6 +9,7 @@ export function CyberRain() {
 
   useEffect(() => {
     (window as any).__cyberRainMounted = true;
+    console.log("CyberRain effect start");
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -51,6 +52,7 @@ export function CyberRain() {
 
     let raf = 0;
     const draw = () => {
+      console.log("CyberRain draw");
       ctx.fillStyle = "rgba(10, 10, 10, 0.06)";
       ctx.fillRect(0, 0, width, height);
       ctx.font = `${fontSize}px ui-monospace, SFMono-Regular, Menlo, monospace`;
