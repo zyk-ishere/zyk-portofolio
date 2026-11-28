@@ -50,7 +50,7 @@ export function CyberRain() {
 
     let raf = 0;
     const draw = () => {
-      ctx.fillStyle = "rgba(10, 10, 10, 0.09)";
+      ctx.fillStyle = "rgba(10, 10, 10, 0.06)";
       ctx.fillRect(0, 0, width, height);
       ctx.font = `${fontSize}px ui-monospace, SFMono-Regular, Menlo, monospace`;
 
@@ -63,7 +63,7 @@ export function CyberRain() {
 
         ctx.fillStyle = near
           ? "rgba(255, 255, 255, 0.95)"
-          : "rgba(255, 255, 255, 0.16)";
+          : "rgba(255, 255, 255, 0.22)";
         ctx.fillText(ch, x, y);
 
         if (y > height && Math.random() > 0.975) {
@@ -72,6 +72,9 @@ export function CyberRain() {
           drops[i] += near ? 1.1 : 0.55 + Math.random() * 0.45;
         }
       }
+
+      ctx.fillStyle = "rgba(255, 0, 0, 0.9)";
+      ctx.fillRect(width / 2 - 20, height / 2 - 20, 40, 40);
 
       raf = requestAnimationFrame(draw);
     };
