@@ -2,7 +2,6 @@
 
 :root {
   --background: #0a0a0a;
-  --scroll-y: 0px;
   --foreground: #e5e5e5;
   --muted: #a3a3a3;
   --line: #262626;
@@ -349,19 +348,7 @@ h1, h2, h3 { letter-spacing: -0.02em; }
   pointer-events: none;
 }
 
-/* ---------- Parallax ---------- */
-body::before {
-  transform: translate3d(0, calc(var(--scroll-y) * 0.15), 0) scale(1.12);
-  will-change: transform;
-}
-.cyber-rain {
-  transform: translate3d(0, calc(var(--scroll-y) * 0.25), 0) scale(1.08);
-  will-change: transform;
-}
-#home .container {
-  transform: translate3d(0, calc(var(--scroll-y) * -0.06), 0);
-  will-change: transform;
-}
+
 
 /* ---------- Accessibility ---------- */
 .skip-link {
