@@ -351,15 +351,15 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 
 /* ---------- Parallax ---------- */
 body::before {
-  transform: translateY(calc(var(--scroll-y) * 0.28));
+  transform: translate3d(0, calc(var(--scroll-y) * 0.15), 0) scale(1.12);
   will-change: transform;
 }
 .cyber-rain {
-  transform: translateY(calc(var(--scroll-y) * 0.45));
+  transform: translate3d(0, calc(var(--scroll-y) * 0.25), 0) scale(1.08);
   will-change: transform;
 }
 #home .container {
-  transform: translateY(calc(var(--scroll-y) * -0.18));
+  transform: translate3d(0, calc(var(--scroll-y) * -0.06), 0);
   will-change: transform;
 }
 
